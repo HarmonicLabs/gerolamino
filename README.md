@@ -23,6 +23,8 @@ Live browser run against a Gerolamo relay (the default is the local one from `do
 
 ```
 bun scripts/e2e-chrome.ts --chrome /usr/bin/brave-browser --relay ws://127.0.0.1:3004/n2n --start chunk
+# public preprod relay (N2N-over-WebSocket; --start chunk gives phase 1 an OPFS chunk to assert)
+bun scripts/e2e-chrome.ts --chrome /usr/bin/brave-browser --relay wss://n2n.onchainapps.io/ws-n2n --network preprod --start chunk
 bun scripts/e2e-chrome.ts --chrome /usr/bin/brave-browser --relay ws://127.0.0.1:3004/n2n --start mithril --trust
 bun scripts/e2e-chrome.ts --chrome /usr/bin/brave-browser --relay ws://127.0.0.1:3004/n2n --dapp
 ```

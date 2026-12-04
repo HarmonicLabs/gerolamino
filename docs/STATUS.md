@@ -6,7 +6,8 @@ depends on.
 
 ## Current (2026-11-22)
 
-- `main` `0c4a1bc`: resource mode `light`/`medium`/`heavy` (1/2/4 workers) in settings, popup and the node runner; docs point at the reference public relay `wss://n2n.onchainapps.io/ws-n2n` (subprotocol `cardano-n2n.v1`).
+- `main` `13007b4` (+ this docs/error-surface tree), release **0.3.0**: resource mode `light`/`medium`/`heavy` (1/2/4 workers, idle 15 s / 60 s / never) in settings and the node runner; reference public relay `wss://n2n.onchainapps.io/ws-n2n` (subprotocol `cardano-n2n.v1`), which is N2N and **not** Gerolamo's `/preprod/ws` Blockfrost JSON stream.
+- **Gerolamo backend (2026-12-04)**: public preprod Blockfrost base `https://n2n.onchainapps.io/preprod/api/v0` (index profile `medium`, 127 endpoints, `/schema`), payment-credential lookup `/addresses/credential/{56-hex}/utxos`, edge rate limits (50 req/s; submit 5 req/s), profile-masked endpoints answer 400. The dApp adapter now throws `GerolaminoHttpError` with `kind` `RATE_LIMIT` / `PROFILE_MASKED` / `HTTP_ERROR`.
 - Companion branch `gerolamo-ws-preview` `e5342b2` (same monorepo): Effect v4 API updates — `catch`/`die`, `timeoutOrElse`, `Duration` metrics, `NetworkSlotClock` (`NETWORK`, `NETWORK_MAGIC`).
 - Suite on this tree: **213 tests, 0 fail**, `tsc --noEmit` clean.
 

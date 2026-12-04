@@ -1,7 +1,9 @@
 # Run Gerolamo locally as Gerolamino's relay
 
 Gerolamino's default relay is now `ws://127.0.0.1:3004/n2n`: Gerolamo on the same machine. For a remote
-relay, replace host and port; use `wss://` when TLS is terminated in front of the WebSocket port.
+relay, replace host and port; use `wss://` when TLS is terminated in front of the WebSocket port. The public
+preprod relay is `wss://n2n.onchainapps.io/ws-n2n` (N2N subprotocol `cardano-n2n.v1`; this is **not**
+`/preprod/ws`, which is Gerolamo's JSON Blockfrost stream).
 
 Gerolamo reads no environment variables. Every setting is a CLI flag or a `config.json` key. A flag wins over
 the network config; see Gerolamo's `docs/CONFIG.md` for the full list.
@@ -67,6 +69,21 @@ curl -s http://127.0.0.1:3030/api/v0/ | jq '{version, endpoints}'
 
 Gerolamino relay URL: `ws://127.0.0.1:3004/n2n`. Mini-Blockfrost fallback for Bun/backend code:
 `http://127.0.0.1:3030/api/v0/*`.
+
+### Option A2: prebuilt AOT binary (no Bun on the host)
+
+Gerolamo publishes self-contained AOT binaries (`aot-v0.0.1-dev16`: linux x64/arm64, macOS arm64/x64,
+Windows x64). The binary resolves `./src/config/<network>/config.json` **relative to its working directory**,
+so either run it from a Gerolamo checkout, or ship that small `src/config` tree beside it:
+
+```bash
+# from a Gerolamo checkout (repo root also provides src/config)
+./gerolamo-aot start-gerolamo --network preprod --role relay --port 3030 \
+  --db-path "$PWD/data/preprod.db" --n2n-ws --n2n-ws-port 3004
+```
+
+The binary carries the node and its workers; no `bun install`, no Docker. Release assets and SHA256SUMS:
+`https://github.com/HarmonicLabs/gerolamo/releases`.
 
 ## Option B: Bun directly (developer setup)
 

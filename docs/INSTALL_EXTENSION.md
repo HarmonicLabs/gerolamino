@@ -8,7 +8,7 @@ there is no Chrome Web Store listing in this repository.
 
 ## From a GitHub release
 
-Download `gerolamino-0.2.1-extension.zip` from the repository's Releases page, unzip it, and point
+Download `gerolamino-0.3.0.zip` from the repository's Releases page, unzip it, and point
 **Load unpacked** at the folder with `manifest.json` in it. The release zip is the same unpacked build as
 `dist/`; it is not a signed Chrome Web Store package. Check the accompanying `SHA256SUMS` before loading.
 
@@ -24,15 +24,17 @@ browser. The import is a UTxO-at-slot base, not full history.
 
 ## Release state
 
-Current release: **0.2.1** (`gerolamino-0.2.1-extension.zip`, SHA-256
-`639969e691f14eefa1a1f4db81c0729741d7482b32374ae57b7e5796972e9ca0`). Release `0.2.0` remains available
-for the earlier build.
+Current release: **0.3.0** (`gerolamino-0.3.0.zip`, SHA-256
+`bca48ccf1be7c374218dcca6556be916f89d964d096b2a5efdd85e79bf9390b5`). Releases `0.2.1` and `0.2.0` remain
+available for the earlier builds.
 
 ## 1. Before you start
 
 - Bun 1.1+ and git are installed.
 - You have a relay URL: `ws://host:port/n2n` or `wss://host/n2n`. A Gerolamo peer must listen on that WebSocket
   and serve the matching network magic. Ports are flags on Gerolamo, never environment variables.
+  The public preprod relay is `wss://n2n.onchainapps.io/ws-n2n` (subprotocol `cardano-n2n.v1`). Do **not** point
+  this at `wss://n2n.onchainapps.io/preprod/ws` — that is Gerolamo's JSON Blockfrost stream, not N2N.
 - If you do not have a relay yet, run Gerolamo locally first: [RUN_LOCAL_GEROLAMO.md](RUN_LOCAL_GEROLAMO.md).
   The default setup there gives `ws://127.0.0.1:3004/n2n`.
 - Pick the network at the relay: `preview` (magic 2) or `preprod` (magic 1). Gerolamino settings offer those two;
@@ -63,7 +65,8 @@ the icons; do not load `src/extension/` directly, it has no bundled JavaScript.
 1. Click the Gerolamino icon, then open **Settings** in the popup.
 2. Network: `preview` for the local Gerolamo preview setup.
 3. Relay URL: `ws://127.0.0.1:3004/n2n` for Gerolamo on the same machine. Replace host and port for a remote
-   relay, for example `ws://relay.example:3004/n2n` or `wss://relay.example/n2n`.
+   relay, for example `ws://relay.example:3004/n2n` or the public preprod relay
+   `wss://n2n.onchainapps.io/ws-n2n` (N2N over WebSocket; not `/preprod/ws`, which is the Blockfrost JSON stream).
 4. Start mode: `tip` on a first run. `chunk` starts from the relay's newest complete chunk, `mithril` from the
    certified Mithril point. A stored tip wins when resuming.
 5. Save. Settings live in `chrome.storage.local`; only Gerolamino's own pages can read them.

@@ -138,6 +138,7 @@ The certificate cache lives in `gerolamino/mithril-certs/<network>`, wired throu
 | Endpoint | What |
 |---|---|
 | `ws://127.0.0.1:3004/n2n` | local Gerolamo relay (N2N-over-WebSocket + light query; default relay); replace host/port for a remote relay |
+| `wss://n2n.onchainapps.io/ws-n2n` | public preprod Gerolamo relay (subprotocol `cardano-n2n.v1`); not the `/preprod/ws` Blockfrost JSON stream |
 | `http://127.0.0.1:3037/api/v0/*` | local Gerolamo HTTP mini-Blockfrost, on the node's `--port` (Gerolamo side, not Gerolamino) |
 | `http://<node-host>:<http-port>/api/v0/*` | any Gerolamo HTTP mini-Blockfrost (Bun/backend/CI fallback) |
 | network magic | preview 2, preprod 1, mainnet 764824073; extension settings are preview/preprod |

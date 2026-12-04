@@ -39,6 +39,30 @@ export interface GerolaminoProvider {
     submitTx(txCborHex: string): Promise<string>;
 }
 
+export type GerolaminoErrorKind = "HTTP_ERROR" | "RATE_LIMIT" | "PROFILE_MASKED";
+
+/** A non-200 answer from the peer, typed so dApps can branch (429 backoff, profile-masked 400). */
+export class GerolaminoHttpError extends Error {
+    readonly status: number;
+    readonly body: unknown;
+    readonly kind: GerolaminoErrorKind;
+    readonly path: string;
+    constructor(path: string, answer: GerolaminoAnswer) {
+        const b = answer.body as { message?: unknown } | null;
+        const detail = typeof b?.message === "string" ? b.message : JSON.stringify(answer.body);
+        super(`Gerolamino Blockfrost ${path}: ${answer.status} ${detail}`);
+        this.name = "GerolaminoHttpError";
+        this.status = answer.status;
+        this.body = answer.body;
+        this.path = path;
+        this.kind = answer.status === 429
+            ? "RATE_LIMIT"
+            : answer.status === 400 && /indexProfile|does not keep/i.test(detail)
+                ? "PROFILE_MASKED"
+                : "HTTP_ERROR";
+    }
+}
+
 export function hasGerolamino(win: any = typeof window === "undefined" ? undefined : window): boolean {
     const g = win?.cardano?.gerolamino;
     return !!g && typeof g.enable === "function" && typeof g.name === "string";
@@ -69,7 +93,7 @@ export function gerolaminoProvider(api: GerolaminoApi): GerolaminoProvider {
         get: (path, init) => api.query(withQuery(path, init)),
         json: async (path, init) => {
             const a = await api.query(withQuery(path, init));
-            if (a.status !== 200) throw new Error(`Gerolamino Blockfrost ${path}: ${a.status} ${JSON.stringify(a.body)}`);
+            if (a.status !== 200) throw new GerolaminoHttpError(path, a);
             return a.body as never;
         },
         getAllPages: async (path, opts) => {
@@ -78,7 +102,7 @@ export function gerolaminoProvider(api: GerolaminoApi): GerolaminoProvider {
             const out: unknown[] = [];
             for (let page = 1; page <= maxPages; page++) {
                 const a = await api.query(withQuery(path, { count, page }));
-                if (a.status !== 200) throw new Error(`Gerolamino Blockfrost ${path} page ${page}: ${a.status} ${JSON.stringify(a.body)}`);
+                if (a.status !== 200) throw new GerolaminoHttpError(`${path} page ${page}`, a);
                 if (!Array.isArray(a.body)) throw new Error(`Gerolamino Blockfrost ${path} page ${page}: not an array`);
                 out.push(...a.body);
                 if (a.body.length < count) break;

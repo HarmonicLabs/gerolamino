@@ -151,7 +151,7 @@
         <label>Network
           <select id="network" name="network"><option value="preview">preview</option><option value="preprod">preprod</option></select>
         </label>
-        <label>Resources
+        <label data-tooltip="Client-side header verification: light = 1 worker released after 15 s, medium = 2 workers after 60 s, heavy = 4 workers kept for the session. This is not the Gerolamo node's index profile (tiny/light/medium/archive), which decides how much chain history the relay serves.">Resources
           <select id="mode" name="mode">
             <option value="light">light — 1 worker</option>
             <option value="medium">medium — 2 workers</option>
@@ -212,6 +212,14 @@
       <span id="tx-msg" class="small" role="status"></span>
     </div>
     <ul id="pending" class="log"></ul>
+  </details>
+
+  <details class="card fold">
+    <summary><h2>Help</h2></summary>
+    <p class="small dim">Gerolamino checks headers and keeps the blocks it has seen. It is not a full consensus node and it holds no keys.</p>
+    <p class="small dim"><b>Resources.</b> Light uses one worker and drops it after 15 seconds of quiet. Medium uses two, dropped after a minute. Heavy keeps four for the whole session. Catch-up is faster in heavy; a node sitting at the tip should stay on light or medium.</p>
+    <p class="small dim"><b>Network.</b> Preview and preprod each keep their own chain. Switching does not delete the other one. The Storage card lists both; Delete there is two clicks, and deleting the running network starts it over.</p>
+    <p class="small dim"><b>Relay.</b> A Gerolamo N2N WebSocket, <span class="mono">ws://host:port/n2n</span>. Preview and preprod are different ports. Save and restart applies a change.</p>
   </details>
 
   <details class="card fold">

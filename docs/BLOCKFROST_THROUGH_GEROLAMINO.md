@@ -7,6 +7,28 @@ backend). If the main relay cannot answer, an extra Gerolamo peer that supports 
 instead (the answer's `peer` names it, per-peer announced rate limits honoured). No project_id, no CORS, no
 API key; the chain comes over the same socket the node already follows.
 
+## Direct to a Gerolamo node (outside the extension)
+
+When a page or an agent talks to Gerolamo over HTTPS instead of through the extension, use the public
+preprod base and a format-valid placeholder project id:
+
+```ts
+const base = "https://n2n.onchainapps.io/preprod/api/v0"; // must include /api/v0
+const projectId = "preprod" + "a".repeat(33);             // any format-valid id; Gerolamo has no key auth
+```
+
+- **Capability**: `GET {base}/` returns `network`, `profile`, `tip`, `features`, `endpoints.served_paths`;
+  `GET {base}/schema` returns compact per-endpoint response shapes for the selected profile.
+- **Profiles**: `tiny`/`light` mask history endpoints (address transactions, asset history, metadata,
+  rewards). Masked calls answer **400** with `message` naming the missing feature; branch on
+  `body.status_code === 400` and the message, not on 404.
+- **Rate limits**: 50 req/s per IP at the edge (burst 100); `POST /tx/submit` has its own 5 req/s bucket.
+  A **429** means back off; the body is Blockfrost-shaped.
+- **Payment credentials**: `GET {base}/addresses/credential/{56-hex}/utxos` queries by credential, not full
+  address (type-agnostic for key/script; bech32 `addr_vkh1…`/`script1…` fixes the type).
+- **Two WebSockets, do not mix**: `wss://n2n.onchainapps.io/ws-n2n` is N2N (this extension);
+  `wss://n2n.onchainapps.io/preprod/ws` is Gerolamo's JSON Blockfrost stream (`tip`/`block`/`mempool`).
+
 ## What a page gets
 
 `window.cardano.gerolamino.enable()` (one approval per site origin) returns an api with:

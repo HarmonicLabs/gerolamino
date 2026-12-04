@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { enableGerolamino, gerolaminoFetch, gerolaminoProvider, hasGerolamino, type GerolaminoApi } from "../src/dapp/blockfrostProvider";
+import { enableGerolamino, GerolaminoHttpError, gerolaminoFetch, gerolaminoProvider, hasGerolamino, type GerolaminoApi } from "../src/dapp/blockfrostProvider";
 
 const fake = () => {
     const calls: string[] = [];
@@ -10,6 +10,8 @@ const fake = () => {
             if (path.startsWith("/addresses/") && path.includes("page=1")) return { status: 200, body: Array.from({ length: 100 }, (_, i) => ({ tx_hash: `t${i}` })), source: "relay" };
             if (path.startsWith("/addresses/") && path.includes("page=2")) return { status: 200, body: [{ tx_hash: "t100" }], source: "relay" };
             if (path === "/missing") return { status: 404, body: { error: "Not Found" }, source: "relay" };
+            if (path === "/ratelimited") return { status: 429, body: { status_code: 429, error: "Too Many Requests", message: "Rate limit exceeded; retry shortly." }, source: "relay" };
+            if (path === "/masked") return { status: 400, body: { status_code: 400, error: "Bad Request", message: 'Endpoint requires indexedHistory, which indexProfile "light" does not keep.' }, source: "relay" };
             return { status: 400, body: { error: "bad" }, source: "local" };
         },
         submitTx: async (hex) => (calls.push(`submit:${hex}`), "aa".repeat(32)),
@@ -41,6 +43,20 @@ describe("Gerolamino Blockfrost transport", () => {
         expect(await p.json("/blocks/latest")).toEqual({ height: 4803086, slot: 126571120 });
         expect(p.json("/missing")).rejects.toThrow(/404/);
         expect((await p.get("/other")).status).toBe(400);
+    });
+
+    test("typed errors: 429 is RATE_LIMIT, profile-masked 400 is PROFILE_MASKED", async () => {
+        const { api } = fake();
+        const p = gerolaminoProvider(api);
+        const rate = (await p.json("/ratelimited").catch((e) => e)) as GerolaminoHttpError;
+        expect(rate).toBeInstanceOf(GerolaminoHttpError);
+        expect(rate.kind).toBe("RATE_LIMIT");
+        expect(rate.status).toBe(429);
+        expect(rate.body).toMatchObject({ status_code: 429 });
+        const masked = (await p.json("/masked").catch((e) => e)) as GerolaminoHttpError;
+        expect(masked).toBeInstanceOf(GerolaminoHttpError);
+        expect(masked.kind).toBe("PROFILE_MASKED");
+        expect(masked.status).toBe(400);
     });
 
     test("getAllPages stops on the short page", async () => {

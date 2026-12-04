@@ -390,7 +390,7 @@ that serves N2N-over-WebSocket; Gerolamo itself is a full node, Gerolamino is th
 <p>Supported browsers: Chrome 116+ or Brave (MV3, <code>offscreen</code> document). The extension is loaded unpacked today;
 there is no Chrome Web Store listing in this repository.</p>
 <h2>From a GitHub release</h2>
-<p>Download <code>gerolamino-0.2.1-extension.zip</code> from the repository's Releases page, unzip it, and point
+<p>Download <code>gerolamino-0.3.0.zip</code> from the repository's Releases page, unzip it, and point
 <strong>Load unpacked</strong> at the folder with <code>manifest.json</code> in it. The release zip is the same unpacked build as
 <code>dist/</code>; it is not a signed Chrome Web Store package. Check the accompanying <code>SHA256SUMS</code> before loading.</p>
 <h2>Snapshot import (optional, P1)</h2>
@@ -402,14 +402,16 @@ builds the UTxO base and restarts the ledger from that slot. The <strong>Fetch f
 Mithril cardano-database snapshot and extracts <code>tables</code>/<code>meta</code>/manifest from its ancillary <code>.tar.zst</code> in the
 browser. The import is a UTxO-at-slot base, not full history.</p>
 <h2>Release state</h2>
-<p>Current release: <strong>0.2.1</strong> (<code>gerolamino-0.2.1-extension.zip</code>, SHA-256
-<code>639969e691f14eefa1a1f4db81c0729741d7482b32374ae57b7e5796972e9ca0</code>). Release <code>0.2.0</code> remains available
-for the earlier build.</p>
+<p>Current release: <strong>0.3.0</strong> (<code>gerolamino-0.3.0.zip</code>, SHA-256
+<code>bca48ccf1be7c374218dcca6556be916f89d964d096b2a5efdd85e79bf9390b5</code>). Releases <code>0.2.1</code> and <code>0.2.0</code> remain
+available for the earlier builds.</p>
 <h2>1. Before you start</h2>
 <ul>
 <li>Bun 1.1+ and git are installed.</li>
 <li>You have a relay URL: <code>ws://host:port/n2n</code> or <code>wss://host/n2n</code>. A Gerolamo peer must listen on that WebSocket
-and serve the matching network magic. Ports are flags on Gerolamo, never environment variables.</li>
+and serve the matching network magic. Ports are flags on Gerolamo, never environment variables.
+The public preprod relay is <code>wss://n2n.onchainapps.io/ws-n2n</code> (subprotocol <code>cardano-n2n.v1</code>). Do <strong>not</strong> point
+this at <code>wss://n2n.onchainapps.io/preprod/ws</code> — that is Gerolamo's JSON Blockfrost stream, not N2N.</li>
 <li>If you do not have a relay yet, run Gerolamo locally first: <a href="#run-local-gerolamo">RUN_LOCAL_GEROLAMO.md</a>.
 The default setup there gives <code>ws://127.0.0.1:3004/n2n</code>.</li>
 <li>Pick the network at the relay: <code>preview</code> (magic 2) or <code>preprod</code> (magic 1). Gerolamino settings offer those two;
@@ -436,7 +438,8 @@ the icons; do not load <code>src/extension/</code> directly, it has no bundled J
 <li>Click the Gerolamino icon, then open <strong>Settings</strong> in the popup.</li>
 <li>Network: <code>preview</code> for the local Gerolamo preview setup.</li>
 <li>Relay URL: <code>ws://127.0.0.1:3004/n2n</code> for Gerolamo on the same machine. Replace host and port for a remote
-relay, for example <code>ws://relay.example:3004/n2n</code> or <code>wss://relay.example/n2n</code>.</li>
+relay, for example <code>ws://relay.example:3004/n2n</code> or the public preprod relay
+<code>wss://n2n.onchainapps.io/ws-n2n</code> (N2N over WebSocket; not <code>/preprod/ws</code>, which is the Blockfrost JSON stream).</li>
 <li>Start mode: <code>tip</code> on a first run. <code>chunk</code> starts from the relay's newest complete chunk, <code>mithril</code> from the
 certified Mithril point. A stored tip wins when resuming.</li>
 <li>Save. Settings live in <code>chrome.storage.local</code>; only Gerolamino's own pages can read them.</li>
@@ -498,7 +501,9 @@ coverage. It does not sign, does not hold keys, and does not perform full ledger
   </header>
   <div class="doc-body"><h1>Run Gerolamo locally as Gerolamino's relay</h1>
 <p>Gerolamino's default relay is now <code>ws://127.0.0.1:3004/n2n</code>: Gerolamo on the same machine. For a remote
-relay, replace host and port; use <code>wss://</code> when TLS is terminated in front of the WebSocket port.</p>
+relay, replace host and port; use <code>wss://</code> when TLS is terminated in front of the WebSocket port. The public
+preprod relay is <code>wss://n2n.onchainapps.io/ws-n2n</code> (N2N subprotocol <code>cardano-n2n.v1</code>; this is <strong>not</strong>
+<code>/preprod/ws</code>, which is Gerolamo's JSON Blockfrost stream).</p>
 <p>Gerolamo reads no environment variables. Every setting is a CLI flag or a <code>config.json</code> key. A flag wins over
 the network config; see Gerolamo's <code>docs/CONFIG.md</code> for the full list.</p>
 <h2>Prerequisites</h2>
@@ -547,6 +552,16 @@ curl -s http://127.0.0.1:3030/api/v0/ | jq '{version, endpoints}'
 </code></pre>
 <p>Gerolamino relay URL: <code>ws://127.0.0.1:3004/n2n</code>. Mini-Blockfrost fallback for Bun/backend code:
 <code>http://127.0.0.1:3030/api/v0/*</code>.</p>
+<h3>Option A2: prebuilt AOT binary (no Bun on the host)</h3>
+<p>Gerolamo publishes self-contained AOT binaries (<code>aot-v0.0.1-dev16</code>: linux x64/arm64, macOS arm64/x64,
+Windows x64). The binary resolves <code>./src/config/&lt;network&gt;/config.json</code> <strong>relative to its working directory</strong>,
+so either run it from a Gerolamo checkout, or ship that small <code>src/config</code> tree beside it:</p>
+<pre><code class="language-bash"># from a Gerolamo checkout (repo root also provides src/config)
+./gerolamo-aot start-gerolamo --network preprod --role relay --port 3030 \
+  --db-path &quot;$PWD/data/preprod.db&quot; --n2n-ws --n2n-ws-port 3004
+</code></pre>
+<p>The binary carries the node and its workers; no <code>bun install</code>, no Docker. Release assets and SHA256SUMS:
+<code>https://github.com/HarmonicLabs/gerolamo/releases</code>.</p>
 <h2>Option B: Bun directly (developer setup)</h2>
 <pre><code class="language-bash">git clone https://github.com/HarmonicLabs/gerolamo.git
 cd gerolamo
@@ -614,6 +629,11 @@ wss://&lt;relay-host&gt;/n2n
 </code></pre>
 <p>Terminate TLS at a reverse proxy in front of the Gerolamo WebSocket port and keep the relay on the matching
 network magic. A public deployment should rate-limit, monitor <code>/metrics</code>, and keep the node current.</p>
+<h3>Reference public relay (2026-11-22)</h3>
+<p>A preprod Gerolamo relay is published as <code>wss://n2n.onchainapps.io/ws-n2n</code> (subprotocol
+<code>cardano-n2n.v1</code>; TLS terminates at nginx, Let's Encrypt certificate auto-renewed, per-IP limits
+and an access log on the proxy). <code>/n2n</code> is an alias and <code>/webrtc-n2n</code> is reserved for the WebRTC
+experiment. Treat it as a test/data relay: preprod only, not a stake pool.</p>
 <h2>Troubleshooting</h2>
 <ul>
 <li><code>ws://</code> URL fails: confirm Gerolamo was started with <code>--n2n-ws</code> and <code>--n2n-ws-port</code>; check <code>ss</code> and <code>/health</code>.</li>
@@ -746,6 +766,25 @@ request to the Gerolamo peer it is connected to (N2N-over-WebSocket light query,
 backend). If the main relay cannot answer, an extra Gerolamo peer that supports Blockfrost queries answers
 instead (the answer's <code>peer</code> names it, per-peer announced rate limits honoured). No project_id, no CORS, no
 API key; the chain comes over the same socket the node already follows.</p>
+<h2>Direct to a Gerolamo node (outside the extension)</h2>
+<p>When a page or an agent talks to Gerolamo over HTTPS instead of through the extension, use the public
+preprod base and a format-valid placeholder project id:</p>
+<pre><code class="language-ts">const base = &quot;https://n2n.onchainapps.io/preprod/api/v0&quot;; // must include /api/v0
+const projectId = &quot;preprod&quot; + &quot;a&quot;.repeat(33);             // any format-valid id; Gerolamo has no key auth
+</code></pre>
+<ul>
+<li><strong>Capability</strong>: <code>GET {base}/</code> returns <code>network</code>, <code>profile</code>, <code>tip</code>, <code>features</code>, <code>endpoints.served_paths</code>;
+<code>GET {base}/schema</code> returns compact per-endpoint response shapes for the selected profile.</li>
+<li><strong>Profiles</strong>: <code>tiny</code>/<code>light</code> mask history endpoints (address transactions, asset history, metadata,
+rewards). Masked calls answer <strong>400</strong> with <code>message</code> naming the missing feature; branch on
+<code>body.status_code === 400</code> and the message, not on 404.</li>
+<li><strong>Rate limits</strong>: 50 req/s per IP at the edge (burst 100); <code>POST /tx/submit</code> has its own 5 req/s bucket.
+A <strong>429</strong> means back off; the body is Blockfrost-shaped.</li>
+<li><strong>Payment credentials</strong>: <code>GET {base}/addresses/credential/{56-hex}/utxos</code> queries by credential, not full
+address (type-agnostic for key/script; bech32 <code>addr_vkh1…</code>/<code>script1…</code> fixes the type).</li>
+<li><strong>Two WebSockets, do not mix</strong>: <code>wss://n2n.onchainapps.io/ws-n2n</code> is N2N (this extension);
+<code>wss://n2n.onchainapps.io/preprod/ws</code> is Gerolamo's JSON Blockfrost stream (<code>tip</code>/<code>block</code>/<code>mempool</code>).</li>
+</ul>
 <h2>What a page gets</h2>
 <p><code>window.cardano.gerolamino.enable()</code> (one approval per site origin) returns an api with:</p>
 <ul>
@@ -1176,10 +1215,17 @@ HTTP API?</li>
       <a class="source-link" href="#status">Jump to section</a>
     </div>
   </header>
-  <div class="doc-body"><h1>Gerolamino status (2026-11-02; ledger P0 2026-10-29, P2 counters and P3 CEK parity 2026-11-02)</h1>
+  <div class="doc-body"><h1>Gerolamino status (2026-11-22; ledger P0 2026-10-29, P2 counters and P3 CEK parity 2026-11-02)</h1>
 <p>Gerolamino is a standalone Cardano node for the browser, shipped as a Chrome MV3 extension. This page records
 why it was rebuilt, what works, what was measured, what is missing, and the problems found in the libraries it
 depends on.</p>
+<h2>Current (2026-11-22)</h2>
+<ul>
+<li><code>main</code> <code>13007b4</code> (+ this docs/error-surface tree), release <strong>0.3.0</strong>: resource mode <code>light</code>/<code>medium</code>/<code>heavy</code> (1/2/4 workers, idle 15 s / 60 s / never) in settings and the node runner; reference public relay <code>wss://n2n.onchainapps.io/ws-n2n</code> (subprotocol <code>cardano-n2n.v1</code>), which is N2N and <strong>not</strong> Gerolamo's <code>/preprod/ws</code> Blockfrost JSON stream.</li>
+<li><strong>Gerolamo backend (2026-12-04)</strong>: public preprod Blockfrost base <code>https://n2n.onchainapps.io/preprod/api/v0</code> (index profile <code>medium</code>, 127 endpoints, <code>/schema</code>), payment-credential lookup <code>/addresses/credential/{56-hex}/utxos</code>, edge rate limits (50 req/s; submit 5 req/s), profile-masked endpoints answer 400. The dApp adapter now throws <code>GerolaminoHttpError</code> with <code>kind</code> <code>RATE_LIMIT</code> / <code>PROFILE_MASKED</code> / <code>HTTP_ERROR</code>.</li>
+<li>Companion branch <code>gerolamo-ws-preview</code> <code>e5342b2</code> (same monorepo): Effect v4 API updates — <code>catch</code>/<code>die</code>, <code>timeoutOrElse</code>, <code>Duration</code> metrics, <code>NetworkSlotClock</code> (<code>NETWORK</code>, <code>NETWORK_MAGIC</code>).</li>
+<li>Suite on this tree: <strong>213 tests, 0 fail</strong>, <code>tsc --noEmit</code> clean.</li>
+</ul>
 <h2>Role and scope (2026-10-22)</h2>
 <p>Gerolamino is the light member of the Gerolamo family, not a smaller copy of all of it.</p>
 <ul>

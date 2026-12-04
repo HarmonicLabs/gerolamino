@@ -773,7 +773,8 @@ preprod base and a format-valid placeholder project id:</p>
 const projectId = &quot;preprod&quot; + &quot;a&quot;.repeat(33);             // any format-valid id; Gerolamo has no key auth
 </code></pre>
 <ul>
-<li><strong>Capability</strong>: <code>GET {base}/</code> returns <code>network</code>, <code>profile</code>, <code>tip</code>, <code>features</code>, <code>endpoints.served_paths</code>;
+<li><strong>Capability</strong>: in the adapter, <code>provider.capability()</code> and <code>provider.schema()</code> query the relay's <code>/</code> and
+<code>/schema</code>. Directly: <code>GET {base}/</code> returns <code>network</code>, <code>profile</code>, <code>tip</code>, <code>features</code>, <code>endpoints.served_paths</code>;
 <code>GET {base}/schema</code> returns compact per-endpoint response shapes for the selected profile.</li>
 <li><strong>Profiles</strong>: <code>tiny</code>/<code>light</code> mask history endpoints (address transactions, asset history, metadata,
 rewards). Masked calls answer <strong>400</strong> with <code>message</code> naming the missing feature; branch on

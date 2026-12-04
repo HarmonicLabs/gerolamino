@@ -37,6 +37,10 @@ export interface GerolaminoProvider {
     getAllPages<T = unknown>(path: string, opts?: { count?: number; maxPages?: number }): Promise<T[]>;
     /** Submit a wallet-signed transaction (hex CBOR); returns the tx id (CIP-30 submitTx semantics). */
     submitTx(txCborHex: string): Promise<string>;
+    /** The connected relay's Blockfrost capability document (`/`): network, profile, tip, served paths. */
+    capability(): Promise<GerolaminoAnswer>;
+    /** Compact per-endpoint schema of the connected relay (`/schema`). */
+    schema(): Promise<GerolaminoAnswer>;
 }
 
 export type GerolaminoErrorKind = "HTTP_ERROR" | "RATE_LIMIT" | "PROFILE_MASKED";
@@ -110,6 +114,8 @@ export function gerolaminoProvider(api: GerolaminoApi): GerolaminoProvider {
             return out as never;
         },
         submitTx: (txCborHex) => api.submitTx(txCborHex),
+        capability: () => api.query("/"),
+        schema: () => api.query("/schema"),
     };
 }
 

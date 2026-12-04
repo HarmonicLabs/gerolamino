@@ -9,6 +9,8 @@ const fake = () => {
             if (path === "/blocks/latest") return { status: 200, body: { height: 4803086, slot: 126571120 }, source: "local" };
             if (path.startsWith("/addresses/") && path.includes("page=1")) return { status: 200, body: Array.from({ length: 100 }, (_, i) => ({ tx_hash: `t${i}` })), source: "relay" };
             if (path.startsWith("/addresses/") && path.includes("page=2")) return { status: 200, body: [{ tx_hash: "t100" }], source: "relay" };
+            if (path === "/") return { status: 200, body: { network: "preprod", profile: "medium", endpoints: { served: 127 } }, source: "relay" };
+            if (path === "/schema") return { status: 200, body: { schemas: { "/blocks/latest": { type: "object" } } }, source: "relay" };
             if (path === "/missing") return { status: 404, body: { error: "Not Found" }, source: "relay" };
             if (path === "/ratelimited") return { status: 429, body: { status_code: 429, error: "Too Many Requests", message: "Rate limit exceeded; retry shortly." }, source: "relay" };
             if (path === "/masked") return { status: 400, body: { status_code: 400, error: "Bad Request", message: 'Endpoint requires indexedHistory, which indexProfile "light" does not keep.' }, source: "relay" };
@@ -43,6 +45,17 @@ describe("Gerolamino Blockfrost transport", () => {
         expect(await p.json("/blocks/latest")).toEqual({ height: 4803086, slot: 126571120 });
         expect(p.json("/missing")).rejects.toThrow(/404/);
         expect((await p.get("/other")).status).toBe(400);
+    });
+
+    test("capability and schema come from the connected relay", async () => {
+        const { api, calls } = fake();
+        const p = gerolaminoProvider(api);
+        const cap = await p.capability();
+        expect(cap.body).toMatchObject({ network: "preprod", profile: "medium" });
+        const schema = await p.schema();
+        expect(schema.body).toHaveProperty("schemas");
+        expect(calls).toContain("/");
+        expect(calls).toContain("/schema");
     });
 
     test("typed errors: 429 is RATE_LIMIT, profile-masked 400 is PROFILE_MASKED", async () => {

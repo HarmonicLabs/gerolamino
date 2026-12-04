@@ -17,7 +17,8 @@ const base = "https://n2n.onchainapps.io/preprod/api/v0"; // must include /api/v
 const projectId = "preprod" + "a".repeat(33);             // any format-valid id; Gerolamo has no key auth
 ```
 
-- **Capability**: `GET {base}/` returns `network`, `profile`, `tip`, `features`, `endpoints.served_paths`;
+- **Capability**: in the adapter, `provider.capability()` and `provider.schema()` query the relay's `/` and
+  `/schema`. Directly: `GET {base}/` returns `network`, `profile`, `tip`, `features`, `endpoints.served_paths`;
   `GET {base}/schema` returns compact per-endpoint response shapes for the selected profile.
 - **Profiles**: `tiny`/`light` mask history endpoints (address transactions, asset history, metadata,
   rewards). Masked calls answer **400** with `message` naming the missing feature; branch on

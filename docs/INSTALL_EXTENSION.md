@@ -8,7 +8,7 @@ there is no Chrome Web Store listing in this repository.
 
 ## From a GitHub release
 
-Download `gerolamino-0.3.0.zip` from the repository's Releases page, unzip it, and point
+Download `gerolamino-0.4.0.zip` from the repository's Releases page, unzip it, and point
 **Load unpacked** at the folder with `manifest.json` in it. The release zip is the same unpacked build as
 `dist/`; it is not a signed Chrome Web Store package. Check the accompanying `SHA256SUMS` before loading.
 
@@ -24,8 +24,8 @@ browser. The import is a UTxO-at-slot base, not full history.
 
 ## Release state
 
-Current release: **0.3.0** (`gerolamino-0.3.0.zip`, SHA-256
-`bca48ccf1be7c374218dcca6556be916f89d964d096b2a5efdd85e79bf9390b5`). Releases `0.2.1` and `0.2.0` remain
+Current release: **0.4.0** (`gerolamino-0.4.0.zip`, SHA-256
+`81a76ae83ee15ea634ed0e8537825db06151543dd72e94b97eaeacaa45a0a912`). Releases `0.3.0`, `0.2.1` and `0.2.0` remain
 available for the earlier builds.
 
 ## 1. Before you start

@@ -390,7 +390,7 @@ that serves N2N-over-WebSocket; Gerolamo itself is a full node, Gerolamino is th
 <p>Supported browsers: Chrome 116+ or Brave (MV3, <code>offscreen</code> document). The extension is loaded unpacked today;
 there is no Chrome Web Store listing in this repository.</p>
 <h2>From a GitHub release</h2>
-<p>Download <code>gerolamino-0.3.0.zip</code> from the repository's Releases page, unzip it, and point
+<p>Download <code>gerolamino-0.4.0.zip</code> from the repository's Releases page, unzip it, and point
 <strong>Load unpacked</strong> at the folder with <code>manifest.json</code> in it. The release zip is the same unpacked build as
 <code>dist/</code>; it is not a signed Chrome Web Store package. Check the accompanying <code>SHA256SUMS</code> before loading.</p>
 <h2>Snapshot import (optional, P1)</h2>
@@ -402,8 +402,8 @@ builds the UTxO base and restarts the ledger from that slot. The <strong>Fetch f
 Mithril cardano-database snapshot and extracts <code>tables</code>/<code>meta</code>/manifest from its ancillary <code>.tar.zst</code> in the
 browser. The import is a UTxO-at-slot base, not full history.</p>
 <h2>Release state</h2>
-<p>Current release: <strong>0.3.0</strong> (<code>gerolamino-0.3.0.zip</code>, SHA-256
-<code>bca48ccf1be7c374218dcca6556be916f89d964d096b2a5efdd85e79bf9390b5</code>). Releases <code>0.2.1</code> and <code>0.2.0</code> remain
+<p>Current release: <strong>0.4.0</strong> (<code>gerolamino-0.4.0.zip</code>, SHA-256
+<code>81a76ae83ee15ea634ed0e8537825db06151543dd72e94b97eaeacaa45a0a912</code>). Releases <code>0.3.0</code>, <code>0.2.1</code> and <code>0.2.0</code> remain
 available for the earlier builds.</p>
 <h2>1. Before you start</h2>
 <ul>
@@ -712,7 +712,7 @@ on the chain, and <code>proof.status</code> is <code>&quot;certified&quot;</code
 <tr><td><code>name</code></td><td><code>&quot;Gerolamino&quot;</code></td></tr>
 <tr><td><code>apiVersion</code></td><td><code>&quot;1&quot;</code> (CIP-30 initial API)</td></tr>
 <tr><td><code>dappApiVersion</code></td><td>Gerolamino's own dApp API revision (<code>&quot;0.2.0&quot;</code>)</td></tr>
-<tr><td><code>build</code></td><td>the shipped artefact, e.g. <code>gerolamino-0.3.0</code>; quote it in a support report</td></tr>
+<tr><td><code>build</code></td><td>the shipped artefact, e.g. <code>gerolamino-0.4.0</code>; quote it in a support report</td></tr>
 <tr><td><code>isWallet</code></td><td><code>false</code> (no keys, no signing)</td></tr>
 </tbody>
 </table>
@@ -1216,16 +1216,16 @@ HTTP API?</li>
       <a class="source-link" href="#status">Jump to section</a>
     </div>
   </header>
-  <div class="doc-body"><h1>Gerolamino status (2026-11-22; ledger P0 2026-10-29, P2 counters and P3 CEK parity 2026-11-02)</h1>
+  <div class="doc-body"><h1>Gerolamino status (2026-12-22; ledger P0 2026-10-29, P2 counters and P3 CEK parity 2026-11-02)</h1>
 <p>Gerolamino is a standalone Cardano node for the browser, shipped as a Chrome MV3 extension. This page records
 why it was rebuilt, what works, what was measured, what is missing, and the problems found in the libraries it
 depends on.</p>
-<h2>Current (2026-11-22)</h2>
+<h2>Current (2026-12-22)</h2>
 <ul>
-<li><code>main</code> <code>13007b4</code> (+ this docs/error-surface tree), release <strong>0.3.0</strong>: resource mode <code>light</code>/<code>medium</code>/<code>heavy</code> (1/2/4 workers, idle 15 s / 60 s / never) in settings and the node runner; reference public relay <code>wss://n2n.onchainapps.io/ws-n2n</code> (subprotocol <code>cardano-n2n.v1</code>), which is N2N and <strong>not</strong> Gerolamo's <code>/preprod/ws</code> Blockfrost JSON stream.</li>
-<li><strong>Gerolamo backend (2026-12-04)</strong>: public preprod Blockfrost base <code>https://n2n.onchainapps.io/preprod/api/v0</code> (index profile <code>medium</code>, 127 endpoints, <code>/schema</code>), payment-credential lookup <code>/addresses/credential/{56-hex}/utxos</code>, edge rate limits (50 req/s; submit 5 req/s), profile-masked endpoints answer 400. The dApp adapter now throws <code>GerolaminoHttpError</code> with <code>kind</code> <code>RATE_LIMIT</code> / <code>PROFILE_MASKED</code> / <code>HTTP_ERROR</code>.</li>
+<li><code>main</code> at tag <code>0.4.0</code>, release <strong>0.4.0</strong> (<code>gerolamino-0.4.0.zip</code>): resource mode <code>light</code>/<code>medium</code>/<code>heavy</code> (1/2/4 workers, idle 15 s / 60 s / never) in settings and the node runner; the new Gerolamo logo; dApp Blockfrost adapter <code>capability()</code>/<code>schema()</code>; reference public relay <code>wss://n2n.onchainapps.io/ws-n2n</code> (subprotocol <code>cardano-n2n.v1</code>), which is N2N and <strong>not</strong> Gerolamo's <code>/preprod/ws</code> Blockfrost JSON stream.</li>
+<li><strong>Gerolamo backend (2026-12-04)</strong>: public preprod Blockfrost base <code>https://n2n.onchainapps.io/preprod/api/v0</code> (index profile <code>medium</code>, 127 endpoints, <code>/schema</code>), payment-credential lookup <code>/addresses/credential/{56-hex}/utxos</code>, edge rate limits (50 req/s; submit 5 req/s), profile-masked endpoints answer 400. The dApp adapter throws <code>GerolaminoHttpError</code> with <code>kind</code> <code>RATE_LIMIT</code> / <code>PROFILE_MASKED</code> / <code>HTTP_ERROR</code>, carrying <code>status</code>/<code>body</code>/<code>path</code>.</li>
 <li>Companion branch <code>gerolamo-ws-preview</code> <code>e5342b2</code> (same monorepo): Effect v4 API updates — <code>catch</code>/<code>die</code>, <code>timeoutOrElse</code>, <code>Duration</code> metrics, <code>NetworkSlotClock</code> (<code>NETWORK</code>, <code>NETWORK_MAGIC</code>).</li>
-<li>Suite on this tree: <strong>213 tests, 0 fail</strong>, <code>tsc --noEmit</code> clean.</li>
+<li>Suite on this tree: <strong>215 tests, 209 pass, 6 skip (network-gated chunk fixtures), 0 fail, 1328 expects</strong>, <code>tsc --noEmit</code> clean, build PASS.</li>
 </ul>
 <h2>Role and scope (2026-10-22)</h2>
 <p>Gerolamino is the light member of the Gerolamo family, not a smaller copy of all of it.</p>
@@ -1408,7 +1408,7 @@ Full epoch/stake-rule, epoch-reward and remaining Conway cross-era parity is sti
 compaction threshold yet.</li>
 <li>OPFS ledger retries after a stale marker rebuild from the first verified start or the snapshot base.</li>
 <li>The epoch nonce is confirmed, not computed: computing it needs the whole previous epoch's headers.</li>
-<li>No preprod run yet; there is no preprod Gerolamo relay.</li>
+<li>Preprod works end to end (0.3.0 notes: 194 headers verified, 0 bad; local ledger 730 UTxO; the dApp sees <code>network: &quot;preprod&quot;</code>); the reference public preprod relay is <code>wss://n2n.onchainapps.io/ws-n2n</code>, and <code>--start chunk</code> is the e2e recipe that passes against it.</li>
 <li>Real signed transaction submission is untested.</li>
 <li>Byron headers are verified (hash/parent link, OBFT block signature and genesis delegation); Byron ledger effects are outside P0/P2.</li>
 <li>Session counters reset when the offscreen document is recreated (the ledger survives in OPFS).</li>

@@ -1,15 +1,15 @@
-# Gerolamino status (2026-11-22; ledger P0 2026-10-29, P2 counters and P3 CEK parity 2026-11-02)
+# Gerolamino status (2026-12-22; ledger P0 2026-10-29, P2 counters and P3 CEK parity 2026-11-02)
 
 Gerolamino is a standalone Cardano node for the browser, shipped as a Chrome MV3 extension. This page records
 why it was rebuilt, what works, what was measured, what is missing, and the problems found in the libraries it
 depends on.
 
-## Current (2026-11-22)
+## Current (2026-12-22)
 
-- `main` `13007b4` (+ this docs/error-surface tree), release **0.3.0**: resource mode `light`/`medium`/`heavy` (1/2/4 workers, idle 15 s / 60 s / never) in settings and the node runner; reference public relay `wss://n2n.onchainapps.io/ws-n2n` (subprotocol `cardano-n2n.v1`), which is N2N and **not** Gerolamo's `/preprod/ws` Blockfrost JSON stream.
-- **Gerolamo backend (2026-12-04)**: public preprod Blockfrost base `https://n2n.onchainapps.io/preprod/api/v0` (index profile `medium`, 127 endpoints, `/schema`), payment-credential lookup `/addresses/credential/{56-hex}/utxos`, edge rate limits (50 req/s; submit 5 req/s), profile-masked endpoints answer 400. The dApp adapter now throws `GerolaminoHttpError` with `kind` `RATE_LIMIT` / `PROFILE_MASKED` / `HTTP_ERROR`.
+- `main` at tag `0.4.0`, release **0.4.0** (`gerolamino-0.4.0.zip`): resource mode `light`/`medium`/`heavy` (1/2/4 workers, idle 15 s / 60 s / never) in settings and the node runner; the new Gerolamo logo; dApp Blockfrost adapter `capability()`/`schema()`; reference public relay `wss://n2n.onchainapps.io/ws-n2n` (subprotocol `cardano-n2n.v1`), which is N2N and **not** Gerolamo's `/preprod/ws` Blockfrost JSON stream.
+- **Gerolamo backend (2026-12-04)**: public preprod Blockfrost base `https://n2n.onchainapps.io/preprod/api/v0` (index profile `medium`, 127 endpoints, `/schema`), payment-credential lookup `/addresses/credential/{56-hex}/utxos`, edge rate limits (50 req/s; submit 5 req/s), profile-masked endpoints answer 400. The dApp adapter throws `GerolaminoHttpError` with `kind` `RATE_LIMIT` / `PROFILE_MASKED` / `HTTP_ERROR`, carrying `status`/`body`/`path`.
 - Companion branch `gerolamo-ws-preview` `e5342b2` (same monorepo): Effect v4 API updates — `catch`/`die`, `timeoutOrElse`, `Duration` metrics, `NetworkSlotClock` (`NETWORK`, `NETWORK_MAGIC`).
-- Suite on this tree: **213 tests, 0 fail**, `tsc --noEmit` clean.
+- Suite on this tree: **215 tests, 209 pass, 6 skip (network-gated chunk fixtures), 0 fail, 1328 expects**, `tsc --noEmit` clean, build PASS.
 
 ## Role and scope (2026-10-22)
 
@@ -208,7 +208,7 @@ can be rebuilt on the same curve code.
   compaction threshold yet.
 - OPFS ledger retries after a stale marker rebuild from the first verified start or the snapshot base.
 - The epoch nonce is confirmed, not computed: computing it needs the whole previous epoch's headers.
-- No preprod run yet; there is no preprod Gerolamo relay.
+- Preprod works end to end (0.3.0 notes: 194 headers verified, 0 bad; local ledger 730 UTxO; the dApp sees `network: "preprod"`); the reference public preprod relay is `wss://n2n.onchainapps.io/ws-n2n`, and `--start chunk` is the e2e recipe that passes against it.
 - Real signed transaction submission is untested.
 - Byron headers are verified (hash/parent link, OBFT block signature and genesis delegation); Byron ledger effects are outside P0/P2.
 - Session counters reset when the offscreen document is recreated (the ledger survives in OPFS).

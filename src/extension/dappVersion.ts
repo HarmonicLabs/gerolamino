@@ -8,4 +8,4 @@
  *   answered. `test/dappVersion.test.ts` fails if `DAPP_BUILD` drifts from package.json's version.
  */
 export const DAPP_API_VERSION = "0.2.0";
-export const DAPP_BUILD = "gerolamino-0.3.0";
+export const DAPP_BUILD = "gerolamino-0.4.0";

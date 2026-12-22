@@ -58,7 +58,7 @@ later in Gerolamino's Settings ("Connected sites"); calls then fail with code -3
 | `name` | `"Gerolamino"` |
 | `apiVersion` | `"1"` (CIP-30 initial API) |
 | `dappApiVersion` | Gerolamino's own dApp API revision (`"0.2.0"`) |
-| `build` | the shipped artefact, e.g. `gerolamino-0.3.0`; quote it in a support report |
+| `build` | the shipped artefact, e.g. `gerolamino-0.4.0`; quote it in a support report |
 | `isWallet` | `false` (no keys, no signing) |
 
 ## Revoking from the page

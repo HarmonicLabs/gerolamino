@@ -3,8 +3,9 @@
 Gerolamino is a local chain reader, not a wallet. It keeps no keys and cannot sign. It needs a Gerolamo peer
 that serves N2N-over-WebSocket; Gerolamo itself is a full node, Gerolamino is the browser light node.
 
-Supported browsers: Chrome 116+ or Brave (MV3, `offscreen` document). A Chrome Web Store listing is being
-submitted; until it is live, install from a GitHub release or load the build unpacked (below).
+Supported browsers: Chrome 116+ or Brave (MV3, `offscreen` document). The Chrome Web Store listing (item
+`dejnckflanbfcdkmilbhkjlaligcadbo`) is submitted and pending review; until it is live, install from a GitHub
+release or load the build unpacked (below).
 
 ## From a GitHub release
 

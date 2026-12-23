@@ -101,3 +101,13 @@ after the user approves the site.
 
 Store accepts 1–5 images at 1280×800 (or 640×400), PNG or JPEG, showing the real UI. The three in
 `store/screenshots/` are the current set; see `store/screenshots/README.md` to regenerate them.
+
+## Submission log
+
+- **2026-12-23 — submitted for review (v0.4.0).** Item ID `dejnckflanbfcdkmilbhkjlaligcadbo`, publisher
+  `routine` (`cb3ba407-4156-40b0-977e-71ca537eda64`, account `mike.ski83@gmail.com`, contact email verified,
+  non-trader declaration). Uploaded `gerolamino-webstore.zip`; filled Store listing (Developer Tools, English,
+  description, homepage/support URLs, icon, 3 screenshots), Privacy (single purpose, permission + host
+  justifications, no data collected, 3 certifications, privacy policy URL), Test instructions (reviewer notes),
+  Distribution (free, Public, all regions). Accepted the "Broad Host Permissions" in-depth-review warning;
+  auto-publish after review is ON. Dashboard status: **Pending review**.

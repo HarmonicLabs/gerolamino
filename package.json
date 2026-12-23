@@ -8,6 +8,7 @@
   "author": "Harmonic Laboratories",
   "scripts": {
     "build": "bun scripts/build.ts",
+    "zip": "bun scripts/build.ts && rm -f gerolamino-webstore.zip && cd dist && zip -qr ../gerolamino-webstore.zip .",
     "test": "bun test",
     "typecheck": "tsc --noEmit -p .",
     "smoke": "bun scripts/node-smoke.ts",

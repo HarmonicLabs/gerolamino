@@ -54,8 +54,8 @@ host and port when the relay is elsewhere.
 
 | Endpoint | Role |
 |---|---|
-| `ws://127.0.0.1:3004/n2n` | local Gerolamo relay: N2N-over-WebSocket plus light query; the extension's default relay |
-| `ws://<relay-host>:<n2n-ws-port>/n2n` | any Gerolamo relay; use `wss://` when TLS terminates in front of it |
+| `wss://n2n.onchainapps.io/ws-n2n` | public preprod relay: N2N-over-WebSocket plus light query; the extension's default relay |
+| `ws://127.0.0.1:3004/n2n` | local Gerolamo relay; use `wss://` when TLS terminates in front of it |
 | `http://127.0.0.1:3037/api/v0/*` | local Gerolamo HTTP mini-Blockfrost on the node's `--port` (the relay is the WebSocket port, not this one) |
 | `http://<node-host>:<http-port>/api/v0/*` | any Gerolamo HTTP mini-Blockfrost; Bun/backend/CI fallback |
 | network magic | preview 2, preprod 1, mainnet 764824073 (Gerolamo); Gerolamino settings offer preview and preprod |
@@ -64,7 +64,8 @@ Bring up Gerolamo locally with [docs/RUN_LOCAL_GEROLAMO.md](docs/RUN_LOCAL_GEROL
 step-by-step load and relay setup is [docs/INSTALL_EXTENSION.md](docs/INSTALL_EXTENSION.md). Gerolamo must be
 started with `--n2n-ws` and `--n2n-ws-port`; the HTTP mini-Blockfrost uses `--port`. Gerolamino does not listen:
 the extension is its API surface, and Gerolamo serves the socket. Preview is the pilot network (user directive);
-preprod is the Gerolamo-first target when the browser run moves. Test data: Gerolamo preview DB at
+the Chrome Web Store build defaults to `preprod` on the public relay so a fresh install works with no local node.
+Test data: Gerolamo preview DB at
 `/media/bakon/data/cardano/gerolamo-preview-genesis3037`, local node pid comes from `ss -ltnp` on `:3037`; do not
 touch that DB while the node runs (one writer per DB).
 
@@ -189,8 +190,8 @@ trusted row to verified without evidence.
 
 | Key | Values / default |
 |---|---|
-| `network` | `preview` or `preprod`; default `preview` |
-| `relayUrl` | ws/wss URL with host; default `ws://127.0.0.1:3004/n2n` (local Gerolamo from `docs/RUN_LOCAL_GEROLAMO.md`) |
+| `network` | `preview` or `preprod`; default `preprod` (Chrome Web Store build) |
+| `relayUrl` | ws/wss URL with host; default `wss://n2n.onchainapps.io/ws-n2n` (public preprod relay; local Gerolamo is `ws://127.0.0.1:3004/n2n`, `docs/RUN_LOCAL_GEROLAMO.md`) |
 | `startMode` | `tip`, `chunk`, `mithril`; default `tip`; a stored tip always wins |
 | `extraRelays` | distinct, trimmed, at most 4 (`MAX_EXTRA_RELAYS`) |
 | `certifiedStake` | default `true` |

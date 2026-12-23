@@ -3,8 +3,8 @@
 Gerolamino is a local chain reader, not a wallet. It keeps no keys and cannot sign. It needs a Gerolamo peer
 that serves N2N-over-WebSocket; Gerolamo itself is a full node, Gerolamino is the browser light node.
 
-Supported browsers: Chrome 116+ or Brave (MV3, `offscreen` document). The extension is loaded unpacked today;
-there is no Chrome Web Store listing in this repository.
+Supported browsers: Chrome 116+ or Brave (MV3, `offscreen` document). A Chrome Web Store listing is being
+submitted; until it is live, install from a GitHub release or load the build unpacked (below).
 
 ## From a GitHub release
 
@@ -33,12 +33,13 @@ available for the earlier builds.
 - Bun 1.1+ and git are installed.
 - You have a relay URL: `ws://host:port/n2n` or `wss://host/n2n`. A Gerolamo peer must listen on that WebSocket
   and serve the matching network magic. Ports are flags on Gerolamo, never environment variables.
-  The public preprod relay is `wss://n2n.onchainapps.io/ws-n2n` (subprotocol `cardano-n2n.v1`). Do **not** point
-  this at `wss://n2n.onchainapps.io/preprod/ws` — that is Gerolamo's JSON Blockfrost stream, not N2N.
-- If you do not have a relay yet, run Gerolamo locally first: [RUN_LOCAL_GEROLAMO.md](RUN_LOCAL_GEROLAMO.md).
-  The default setup there gives `ws://127.0.0.1:3004/n2n`.
-- Pick the network at the relay: `preview` (magic 2) or `preprod` (magic 1). Gerolamino settings offer those two;
-  mainnet (magic 764824073) is deferred on the browser side.
+  The extension's default is the public preprod relay `wss://n2n.onchainapps.io/ws-n2n` (subprotocol
+  `cardano-n2n.v1`). Do **not** point this at `wss://n2n.onchainapps.io/preprod/ws` — that is Gerolamo's JSON
+  Blockfrost stream, not N2N.
+- To run your own relay instead, use Gerolamo locally: [RUN_LOCAL_GEROLAMO.md](RUN_LOCAL_GEROLAMO.md).
+  The setup there gives `ws://127.0.0.1:3004/n2n` on `preview`.
+- Pick the network at the relay: `preview` (magic 2) or `preprod` (magic 1; default). Gerolamino settings offer
+  those two; mainnet (magic 764824073) is deferred on the browser side.
 
 ## 2. Build the extension
 
@@ -63,10 +64,10 @@ the icons; do not load `src/extension/` directly, it has no bundled JavaScript.
 ## 4. Configure the relay
 
 1. Click the Gerolamino icon, then open **Settings** in the popup.
-2. Network: `preview` for the local Gerolamo preview setup.
-3. Relay URL: `ws://127.0.0.1:3004/n2n` for Gerolamo on the same machine. Replace host and port for a remote
-   relay, for example `ws://relay.example:3004/n2n` or the public preprod relay
-   `wss://n2n.onchainapps.io/ws-n2n` (N2N over WebSocket; not `/preprod/ws`, which is the Blockfrost JSON stream).
+2. Network: `preprod` (the default, matching the public relay) or `preview` for the local Gerolamo preview setup.
+3. Relay URL: `wss://n2n.onchainapps.io/ws-n2n` by default (the public preprod relay; N2N over WebSocket, not
+   `/preprod/ws`, which is the Blockfrost JSON stream). For Gerolamo on the same machine use
+   `ws://127.0.0.1:3004/n2n`, or `ws://relay.example:3004/n2n` for a remote relay.
 4. Start mode: `tip` on a first run. `chunk` starts from the relay's newest complete chunk, `mithril` from the
    certified Mithril point. A stored tip wins when resuming.
 5. Save. Settings live in `chrome.storage.local`; only Gerolamino's own pages can read them.

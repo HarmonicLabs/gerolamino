@@ -15,6 +15,11 @@
           "file": "RUN_LOCAL_GEROLAMO.md",
           "title": "Run a local Gerolamo relay",
           "summary": "Docker and Bun options for the Gerolamo node that serves Gerolamino over N2N-over-WebSocket."
+        },
+        {
+          "file": "PRIVACY.md",
+          "title": "Privacy policy",
+          "summary": "What the extension stores on your device and what it sends to relays and aggregators."
         }
       ]
     },

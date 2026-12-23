@@ -1,7 +1,7 @@
 /**
- * Extension settings, kept in `chrome.storage.local` under one key. Defaults: preview, the local Gerolamo
- * relay's WebSocket bearer (`ws://127.0.0.1:3004/n2n`; see `docs/RUN_LOCAL_GEROLAMO.md`), start at the relay's
- * tip (or the stored tip when resuming), no extra relays.
+ * Extension settings, kept in `chrome.storage.local` under one key. Defaults: preprod, the public preprod
+ * Gerolamo relay (`wss://n2n.onchainapps.io/ws-n2n`; local Gerolamo is `ws://127.0.0.1:3004/n2n`, see
+ * `docs/RUN_LOCAL_GEROLAMO.md`), start at the relay's tip (or the stored tip when resuming), no extra relays.
  */
 export type NetworkName = "preview" | "preprod";
 export type StartModeSetting = "tip" | "chunk" | "mithril" | "snapshot";
@@ -28,8 +28,8 @@ export const MAX_EXTRA_RELAYS = 4;
 export const SETTINGS_KEY = "gerolamino.settings";
 
 export const DEFAULT_SETTINGS: Readonly<Settings> = Object.freeze({
-    network: "preview",
-    relayUrl: "ws://127.0.0.1:3004/n2n",
+    network: "preprod",
+    relayUrl: "wss://n2n.onchainapps.io/ws-n2n",
     startMode: "tip",
     extraRelays: [],
     certifiedStake: true,

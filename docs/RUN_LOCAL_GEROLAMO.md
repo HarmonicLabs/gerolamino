@@ -1,9 +1,9 @@
 # Run Gerolamo locally as Gerolamino's relay
 
-Gerolamino's default relay is now `ws://127.0.0.1:3004/n2n`: Gerolamo on the same machine. For a remote
-relay, replace host and port; use `wss://` when TLS is terminated in front of the WebSocket port. The public
-preprod relay is `wss://n2n.onchainapps.io/ws-n2n` (N2N subprotocol `cardano-n2n.v1`; this is **not**
-`/preprod/ws`, which is Gerolamo's JSON Blockfrost stream).
+Gerolamino's default relay is the public preprod relay `wss://n2n.onchainapps.io/ws-n2n` (N2N subprotocol
+`cardano-n2n.v1`; this is **not** `/preprod/ws`, which is Gerolamo's JSON Blockfrost stream). Run Gerolamo
+locally (`ws://127.0.0.1:3004/n2n`) if you want your own relay or a `preview` network. For a remote relay,
+replace host and port; use `wss://` when TLS is terminated in front of the WebSocket port.
 
 Gerolamo reads no environment variables. Every setting is a CLI flag or a `config.json` key. A flag wins over
 the network config; see Gerolamo's `docs/CONFIG.md` for the full list.

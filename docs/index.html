@@ -332,7 +332,7 @@ h1 {
 
 <section class="nav-category">
   <div class="nav-title">Start here</div>
-  <div class="nav-docs"><a class="nav-link" href="#install-extension" data-doc="install-extension" data-title="Install the extension">Install the extension</a><a class="nav-link" href="#run-local-gerolamo" data-doc="run-local-gerolamo" data-title="Run a local Gerolamo relay">Run a local Gerolamo relay</a></div>
+  <div class="nav-docs"><a class="nav-link" href="#install-extension" data-doc="install-extension" data-title="Install the extension">Install the extension</a><a class="nav-link" href="#run-local-gerolamo" data-doc="run-local-gerolamo" data-title="Run a local Gerolamo relay">Run a local Gerolamo relay</a><a class="nav-link" href="#privacy" data-doc="privacy" data-title="Privacy policy">Privacy policy</a></div>
 </section>
 <section class="nav-category">
   <div class="nav-title">Interfaces</div>
@@ -348,7 +348,7 @@ h1 {
 </section>
     </nav>
     <div class="sidebar-foot">
-      <span id="doc-count">8 documents</span>
+      <span id="doc-count">9 documents</span>
       <br>Build with <code>bun run docs</code><br>
       Serve with <code>bun run docs-serve</code>
     </div>
@@ -387,8 +387,8 @@ h1 {
   <div class="doc-body"><h1>Install Gerolamino as a browser extension</h1>
 <p>Gerolamino is a local chain reader, not a wallet. It keeps no keys and cannot sign. It needs a Gerolamo peer
 that serves N2N-over-WebSocket; Gerolamo itself is a full node, Gerolamino is the browser light node.</p>
-<p>Supported browsers: Chrome 116+ or Brave (MV3, <code>offscreen</code> document). The extension is loaded unpacked today;
-there is no Chrome Web Store listing in this repository.</p>
+<p>Supported browsers: Chrome 116+ or Brave (MV3, <code>offscreen</code> document). A Chrome Web Store listing is being
+submitted; until it is live, install from a GitHub release or load the build unpacked (below).</p>
 <h2>From a GitHub release</h2>
 <p>Download <code>gerolamino-0.4.0.zip</code> from the repository's Releases page, unzip it, and point
 <strong>Load unpacked</strong> at the folder with <code>manifest.json</code> in it. The release zip is the same unpacked build as
@@ -410,12 +410,13 @@ available for the earlier builds.</p>
 <li>Bun 1.1+ and git are installed.</li>
 <li>You have a relay URL: <code>ws://host:port/n2n</code> or <code>wss://host/n2n</code>. A Gerolamo peer must listen on that WebSocket
 and serve the matching network magic. Ports are flags on Gerolamo, never environment variables.
-The public preprod relay is <code>wss://n2n.onchainapps.io/ws-n2n</code> (subprotocol <code>cardano-n2n.v1</code>). Do <strong>not</strong> point
-this at <code>wss://n2n.onchainapps.io/preprod/ws</code> — that is Gerolamo's JSON Blockfrost stream, not N2N.</li>
-<li>If you do not have a relay yet, run Gerolamo locally first: <a href="#run-local-gerolamo">RUN_LOCAL_GEROLAMO.md</a>.
-The default setup there gives <code>ws://127.0.0.1:3004/n2n</code>.</li>
-<li>Pick the network at the relay: <code>preview</code> (magic 2) or <code>preprod</code> (magic 1). Gerolamino settings offer those two;
-mainnet (magic 764824073) is deferred on the browser side.</li>
+The extension's default is the public preprod relay <code>wss://n2n.onchainapps.io/ws-n2n</code> (subprotocol
+<code>cardano-n2n.v1</code>). Do <strong>not</strong> point this at <code>wss://n2n.onchainapps.io/preprod/ws</code> — that is Gerolamo's JSON
+Blockfrost stream, not N2N.</li>
+<li>To run your own relay instead, use Gerolamo locally: <a href="#run-local-gerolamo">RUN_LOCAL_GEROLAMO.md</a>.
+The setup there gives <code>ws://127.0.0.1:3004/n2n</code> on <code>preview</code>.</li>
+<li>Pick the network at the relay: <code>preview</code> (magic 2) or <code>preprod</code> (magic 1; default). Gerolamino settings offer
+those two; mainnet (magic 764824073) is deferred on the browser side.</li>
 </ul>
 <h2>2. Build the extension</h2>
 <pre><code class="language-bash">git clone https://github.com/HarmonicLabs/gerolamino.git
@@ -436,10 +437,10 @@ the icons; do not load <code>src/extension/</code> directly, it has no bundled J
 <h2>4. Configure the relay</h2>
 <ol>
 <li>Click the Gerolamino icon, then open <strong>Settings</strong> in the popup.</li>
-<li>Network: <code>preview</code> for the local Gerolamo preview setup.</li>
-<li>Relay URL: <code>ws://127.0.0.1:3004/n2n</code> for Gerolamo on the same machine. Replace host and port for a remote
-relay, for example <code>ws://relay.example:3004/n2n</code> or the public preprod relay
-<code>wss://n2n.onchainapps.io/ws-n2n</code> (N2N over WebSocket; not <code>/preprod/ws</code>, which is the Blockfrost JSON stream).</li>
+<li>Network: <code>preprod</code> (the default, matching the public relay) or <code>preview</code> for the local Gerolamo preview setup.</li>
+<li>Relay URL: <code>wss://n2n.onchainapps.io/ws-n2n</code> by default (the public preprod relay; N2N over WebSocket, not
+<code>/preprod/ws</code>, which is the Blockfrost JSON stream). For Gerolamo on the same machine use
+<code>ws://127.0.0.1:3004/n2n</code>, or <code>ws://relay.example:3004/n2n</code> for a remote relay.</li>
 <li>Start mode: <code>tip</code> on a first run. <code>chunk</code> starts from the relay's newest complete chunk, <code>mithril</code> from the
 certified Mithril point. A stored tip wins when resuming.</li>
 <li>Save. Settings live in <code>chrome.storage.local</code>; only Gerolamino's own pages can read them.</li>
@@ -500,10 +501,10 @@ coverage. It does not sign, does not hold keys, and does not perform full ledger
     </div>
   </header>
   <div class="doc-body"><h1>Run Gerolamo locally as Gerolamino's relay</h1>
-<p>Gerolamino's default relay is now <code>ws://127.0.0.1:3004/n2n</code>: Gerolamo on the same machine. For a remote
-relay, replace host and port; use <code>wss://</code> when TLS is terminated in front of the WebSocket port. The public
-preprod relay is <code>wss://n2n.onchainapps.io/ws-n2n</code> (N2N subprotocol <code>cardano-n2n.v1</code>; this is <strong>not</strong>
-<code>/preprod/ws</code>, which is Gerolamo's JSON Blockfrost stream).</p>
+<p>Gerolamino's default relay is the public preprod relay <code>wss://n2n.onchainapps.io/ws-n2n</code> (N2N subprotocol
+<code>cardano-n2n.v1</code>; this is <strong>not</strong> <code>/preprod/ws</code>, which is Gerolamo's JSON Blockfrost stream). Run Gerolamo
+locally (<code>ws://127.0.0.1:3004/n2n</code>) if you want your own relay or a <code>preview</code> network. For a remote relay,
+replace host and port; use <code>wss://</code> when TLS is terminated in front of the WebSocket port.</p>
 <p>Gerolamo reads no environment variables. Every setting is a CLI flag or a <code>config.json</code> key. A flag wins over
 the network config; see Gerolamo's <code>docs/CONFIG.md</code> for the full list.</p>
 <h2>Prerequisites</h2>
@@ -643,6 +644,69 @@ experiment. Treat it as a test/data relay: preprod only, not a stake pool.</p>
 <li>First sync is slow: Docker/Bun uses the Mithril snapshot; a fresh preview genesis sync is expected to take
 much longer. Check Gerolamo logs and <code>/metrics</code> rather than assuming the relay is broken.</li>
 </ul>
+</div>
+</article>
+<article class="doc" id="privacy" data-search="Privacy policy What the extension stores on your device and what it sends to relays and aggregators.">
+  <header class="doc-header">
+    <div class="doc-category">Start here</div>
+    <h2>Privacy policy</h2>
+    <p class="doc-summary">What the extension stores on your device and what it sends to relays and aggregators.</p>
+    <div class="doc-actions">
+      <a class="source-link" href="./PRIVACY.md" target="_blank" rel="noopener">Open raw Markdown</a>
+      <a class="source-link" href="#privacy">Jump to section</a>
+    </div>
+  </header>
+  <div class="doc-body"><h1>Gerolamino privacy policy</h1>
+<p>Last updated: 2026-12-23</p>
+<p>Gerolamino is a Chrome (Manifest V3) extension published by Harmonic Laboratories. It runs a Cardano light
+node in the browser: it follows the chain from a peer, verifies blocks, stores the verified chain on your
+device and answers queries about it. It has no user accounts and no sign-in.</p>
+<h2>What is stored on your device</h2>
+<p>Gerolamino keeps everything in the browser's own storage for the extension (OPFS and
+<code>chrome.storage.local</code>). Nothing is uploaded to Harmonic Laboratories.</p>
+<ul>
+<li><strong>Settings:</strong> network (<code>preview</code> or <code>preprod</code>), relay URLs, start mode, resource mode and feature toggles.</li>
+<li><strong>Verified chain data:</strong> immutable chunk files, near-tip block files and the local UTxO ledger.</li>
+<li><strong>Mithril cache:</strong> certificates and anchor files used for Mithril-certified starts.</li>
+<li><strong>Site approvals:</strong> the web origins you allowed to call the page API (<code>window.cardano.gerolamino</code>), so the
+extension can count and rate-limit their calls.</li>
+</ul>
+<h2>Network connections</h2>
+<p>Gerolamino connects only to endpoints you configured or asked it to use. Those servers see the requests and,
+like any web server, your IP address.</p>
+<ul>
+<li><strong>Relay (WebSocket):</strong> the default is the public preprod relay <code>wss://n2n.onchainapps.io/ws-n2n</code>, operated by
+Harmonic Laboratories. It carries N2N protocol messages and Blockfrost-shaped queries. You can change it in
+Settings to any Gerolamo peer, including one on your own machine.</li>
+<li><strong>Mithril aggregator (HTTPS):</strong> <code>https://aggregator.release-preprod.api.mithril.network/aggregator</code> (preprod)
+or <code>https://aggregator.pre-release-preview.api.mithril.network/aggregator</code> (preview), used only for a
+Mithril-certified start, certified stake checks and transaction proofs.</li>
+<li><strong>Snapshot sources (HTTPS, optional):</strong> a peer or aggregator you choose in Settings when you use
+<strong>Fetch from peer</strong> or <strong>Fetch from aggregator</strong> for snapshot import.</li>
+</ul>
+<p>The data sent is the public blockchain protocol traffic and public query paths (blocks, transactions,
+addresses, epochs). The extension does not read page content, cookies, form fields or browsing history.</p>
+<h2>Web pages (dApp API)</h2>
+<p>On <code>http://</code> and <code>https://</code> pages Gerolamino exposes <code>window.cardano.gerolamino</code>. A page can call it only
+after you approve that site in the approval window, and you can revoke any approved site in Settings
+(&quot;Connected sites&quot;). Pages cannot read or change the extension's settings or stored chain.</p>
+<h2>What is not collected</h2>
+<ul>
+<li>No analytics, telemetry, crash reporting or advertising.</li>
+<li>No personal information, location, health, financial or authentication data.</li>
+<li>No data is sold or shared with third parties.</li>
+<li>No remotely hosted code: all JavaScript is bundled in the extension package.</li>
+</ul>
+<h2>Your choices</h2>
+<ul>
+<li>Change the relay and network in Settings.</li>
+<li>Revoke site approvals in Settings (&quot;Connected sites&quot;).</li>
+<li>Delete the stored chain, ledger and snapshots per network in the Storage card, or wipe a network.</li>
+<li>Removing the extension removes its local data, as with any Chrome extension.</li>
+</ul>
+<h2>Contact</h2>
+<p>Questions about this policy: open an issue at
+<a href="https://github.com/HarmonicLabs/gerolamino/issues">https://github.com/HarmonicLabs/gerolamino/issues</a> or contact Harmonic Laboratories through that repository.</p>
 </div>
 </article>
 <article class="doc" id="dapp-api" data-search="dApp API CIP-30-shaped discovery, approval, errors, query and submitTx semantics.">
@@ -1226,6 +1290,7 @@ depends on.</p>
 <li><strong>Gerolamo backend (2026-12-04)</strong>: public preprod Blockfrost base <code>https://n2n.onchainapps.io/preprod/api/v0</code> (index profile <code>medium</code>, 127 endpoints, <code>/schema</code>), payment-credential lookup <code>/addresses/credential/{56-hex}/utxos</code>, edge rate limits (50 req/s; submit 5 req/s), profile-masked endpoints answer 400. The dApp adapter throws <code>GerolaminoHttpError</code> with <code>kind</code> <code>RATE_LIMIT</code> / <code>PROFILE_MASKED</code> / <code>HTTP_ERROR</code>, carrying <code>status</code>/<code>body</code>/<code>path</code>.</li>
 <li>Companion branch <code>gerolamo-ws-preview</code> <code>e5342b2</code> (same monorepo): Effect v4 API updates — <code>catch</code>/<code>die</code>, <code>timeoutOrElse</code>, <code>Duration</code> metrics, <code>NetworkSlotClock</code> (<code>NETWORK</code>, <code>NETWORK_MAGIC</code>).</li>
 <li>Suite on this tree: <strong>215 tests, 209 pass, 6 skip (network-gated chunk fixtures), 0 fail, 1328 expects</strong>, <code>tsc --noEmit</code> clean, build PASS.</li>
+<li><strong>Chrome Web Store submission prep (2026-12-23):</strong> default settings now <code>preprod</code> + public relay <code>wss://n2n.onchainapps.io/ws-n2n</code> so a fresh install works with no local Gerolamo; manifest description trimmed to 108 chars (store limit 132); <code>bun run zip</code> writes <code>gerolamino-webstore.zip</code> (2.7 MB, 29 files, <code>manifest.json</code> at root, version 0.4.0 from <code>package.json</code>); listing kit <code>docs/STORE_LISTING.md</code>, privacy policy <code>docs/PRIVACY.md</code>, 1280×800 screenshots in <code>store/screenshots/</code>. Gates: <code>tsc</code> clean, 209 pass / 6 skip / 0 fail, build 4794 KiB JS; browser e2e on Brave against <code>wss://n2n.onchainapps.io/ws-n2n</code> (<code>preprod</code>, chunk start): PASS, 956 blocks stored, 1889 UTxO, <code>consoleErrors: []</code>.</li>
 </ul>
 <h2>Role and scope (2026-10-22)</h2>
 <p>Gerolamino is the light member of the Gerolamo family, not a smaller copy of all of it.</p>
@@ -1237,8 +1302,9 @@ Gerolamo.</li>
 <li><strong>Default use.</strong> Most people will sync from the tip. That path must stay fast, small and dependable. Starting
 from an immutable chunk or a Mithril-certified point are welcome extras, never requirements for the
 default path; the local UTxO projection (P0, 2026-10-29) runs on every path and carries its coverage.</li>
-<li><strong>Relay default (2026-10-29).</strong> The default relay URL is <code>ws://127.0.0.1:3004/n2n</code>, meaning Gerolamo on
-the same machine. Setup: <code>docs/RUN_LOCAL_GEROLAMO.md</code>; extension load: <code>docs/INSTALL_EXTENSION.md</code>.
+<li><strong>Relay default (2026-12-23, Chrome Web Store build).</strong> The default is <code>preprod</code> with the public preprod relay
+<code>wss://n2n.onchainapps.io/ws-n2n</code>, so a fresh install works with no local node. Local Gerolamo is still
+<code>ws://127.0.0.1:3004/n2n</code> (<code>preview</code>); setup: <code>docs/RUN_LOCAL_GEROLAMO.md</code>; extension: <code>docs/INSTALL_EXTENSION.md</code>.
 The historical <code>192.168.1.173:3004</code> evidence below is a reference deployment, not a requirement.</li>
 <li><strong>Look and feel.</strong> The UI follows Gerolamo's desktop app (Electrobun, <code>gerolamo/desktop</code>), simpler and
 lighter: same dark theme, red-to-orange accent, cards, progress ring and badges. It does not follow the old

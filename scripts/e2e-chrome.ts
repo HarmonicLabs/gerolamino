@@ -333,7 +333,7 @@ try {
             results.dapp = { allowed, calls, denied, sites: sites?.sites?.map((s: any) => s.origin), revoked, sitesAfter: sitesAfter?.sites?.map((s: any) => s.origin) };
             const ok = before === false && allowed.result === "enabled" && allowed.shown === siteA && calls?.net === 0 && calls?.tip?.slot > 0 && calls?.latest?.source === "local"
                 && calls?.epoch?.source === "relay" && calls?.epoch?.status === 200 && calls?.enabled === true
-                && calls?.network === (network || "preview") && typeof calls?.build === "string" && calls.build.startsWith("gerolamino-")
+                && calls?.network === (network || "preprod") && typeof calls?.build === "string" && calls.build.startsWith("gerolamino-")
                 && revoked?.r?.revoked === true && revoked?.after === false && revoked?.refused === true
                 && JSON.stringify(sites?.sites?.map((s: any) => s.origin)) === JSON.stringify([siteA])
                 && JSON.stringify(sitesAfter?.sites?.map((s: any) => s.origin)) === "[]"
@@ -356,6 +356,21 @@ try {
             await cdp.evaluate(popSession, `(() => { const i = document.getElementById("query-path"); i.value = ${JSON.stringify(process.argv.includes("--trust") && trustTx ? `/txs/${trustTx}` : "/epochs/latest")}; document.getElementById("query-form").requestSubmit(); })()`);
             await sleep(2500);
             const shot = await cdp.send("Page.captureScreenshot", { format: "png", captureBeyondViewport: true }, popSession);
+            writeFileSync(join(shots, `${name}.png`), Buffer.from(shot.data, "base64"));
+            log(`screenshot ${join(shots, `${name}.png`)}`);
+        }
+        // Chrome Web Store listing shots: 1280x800 (16:10), viewport only, wide tab view.
+        await cdp.send("Emulation.setDeviceMetricsOverride", { width: 1280, height: 800, deviceScaleFactor: 1, mobile: false }, popSession);
+        for (const [name, setup] of [
+            ["store-dashboard", `(() => { const i = document.getElementById("query-path"); i.value = "/epochs/latest"; document.getElementById("query-form").requestSubmit(); })()`],
+            ["store-settings", `(() => { const d = document.querySelector("details.fold"); d.open = true; d.scrollIntoView({ block: "start" }); })()`],
+            ["store-query", `(() => { const i = document.getElementById("query-path"); i.value = "/epochs/latest"; document.getElementById("query-form").requestSubmit(); document.getElementById("h-query").scrollIntoView({ block: "start" }); })()`],
+        ] as const) {
+            await cdp.send("Page.navigate", { url: `chrome-extension://${extId}/popup.html?view=tab` }, popSession);
+            await sleep(3000);
+            await cdp.evaluate(popSession, setup);
+            await sleep(2500);
+            const shot = await cdp.send("Page.captureScreenshot", { format: "png", captureBeyondViewport: false }, popSession);
             writeFileSync(join(shots, `${name}.png`), Buffer.from(shot.data, "base64"));
             log(`screenshot ${join(shots, `${name}.png`)}`);
         }

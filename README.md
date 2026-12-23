@@ -139,8 +139,8 @@ The certificate cache lives in `gerolamino/mithril-certs/<network>`, wired throu
 
 | Endpoint | What |
 |---|---|
-| `ws://127.0.0.1:3004/n2n` | local Gerolamo relay (N2N-over-WebSocket + light query; default relay); replace host/port for a remote relay |
-| `wss://n2n.onchainapps.io/ws-n2n` | public preprod Gerolamo relay (subprotocol `cardano-n2n.v1`); not the `/preprod/ws` Blockfrost JSON stream |
+| `wss://n2n.onchainapps.io/ws-n2n` | public preprod Gerolamo relay (subprotocol `cardano-n2n.v1`; default relay); not the `/preprod/ws` Blockfrost JSON stream |
+| `ws://127.0.0.1:3004/n2n` | local Gerolamo relay (N2N-over-WebSocket + light query; replace host/port for a remote relay) |
 | `http://127.0.0.1:3037/api/v0/*` | local Gerolamo HTTP mini-Blockfrost, on the node's `--port` (Gerolamo side, not Gerolamino) |
 | `http://<node-host>:<http-port>/api/v0/*` | any Gerolamo HTTP mini-Blockfrost (Bun/backend/CI fallback) |
 | network magic | preview 2, preprod 1, mainnet 764824073; extension settings are preview/preprod |
@@ -154,8 +154,8 @@ the socket. Local setup: `docs/RUN_LOCAL_GEROLAMO.md`; extension setup: `docs/IN
 
 | Key | Default |
 |---|---|
-| network | `preview` |
-| relayUrl | `ws://127.0.0.1:3004/n2n` (local Gerolamo from `docs/RUN_LOCAL_GEROLAMO.md`) |
+| network | `preprod` |
+| relayUrl | `wss://n2n.onchainapps.io/ws-n2n` (public preprod relay; local Gerolamo from `docs/RUN_LOCAL_GEROLAMO.md` is `ws://127.0.0.1:3004/n2n`) |
 | startMode | `tip` (a stored tip always wins; otherwise `chunk` or `mithril`) |
 | extraRelays | `[]` (at most 4, distinct, cross-checked) |
 | certifiedStake | `true` (leader stake checked against Mithril's certified distribution) |

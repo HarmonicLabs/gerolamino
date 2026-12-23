@@ -9,8 +9,8 @@ function memoryArea(init: Record<string, unknown> = {}): KeyValueArea & { data: 
 }
 
 describe("settings", () => {
-    test("defaults: preview, the preview relay's WebSocket bearer, tip", () => {
-        expect(DEFAULT_SETTINGS).toEqual({ network: "preview", relayUrl: "ws://127.0.0.1:3004/n2n", startMode: "tip", extraRelays: [], certifiedStake: true, txProofs: true, mithrilDigests: "peer", mode: "medium" });
+    test("defaults: preprod, the public preprod relay's WebSocket bearer, tip", () => {
+        expect(DEFAULT_SETTINGS).toEqual({ network: "preprod", relayUrl: "wss://n2n.onchainapps.io/ws-n2n", startMode: "tip", extraRelays: [], certifiedStake: true, txProofs: true, mithrilDigests: "peer", mode: "medium" });
     });
     test("normalize fills defaults and drops invalid values", () => {
         expect(normalizeSettings(undefined)).toEqual({ ...DEFAULT_SETTINGS });
@@ -27,10 +27,10 @@ describe("settings", () => {
     test("save merges, validates and persists; load reads it back", async () => {
         const area = memoryArea();
         expect(await loadSettings(area)).toEqual({ ...DEFAULT_SETTINGS });
-        await saveSettings(area, { network: "preprod" });
-        expect(area.data[SETTINGS_KEY]).toEqual({ ...DEFAULT_SETTINGS, network: "preprod" });
+        await saveSettings(area, { network: "preview" });
+        expect(area.data[SETTINGS_KEY]).toEqual({ ...DEFAULT_SETTINGS, network: "preview" });
         await expect(saveSettings(area, { relayUrl: "ftp://nope" })).rejects.toThrow(/ws:\/\//);
-        expect((await loadSettings(area)).network).toBe("preprod");
+        expect((await loadSettings(area)).network).toBe("preview");
     });
 });
 

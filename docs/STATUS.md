@@ -10,6 +10,7 @@ depends on.
 - **Gerolamo backend (2026-12-04)**: public preprod Blockfrost base `https://n2n.onchainapps.io/preprod/api/v0` (index profile `medium`, 127 endpoints, `/schema`), payment-credential lookup `/addresses/credential/{56-hex}/utxos`, edge rate limits (50 req/s; submit 5 req/s), profile-masked endpoints answer 400. The dApp adapter throws `GerolaminoHttpError` with `kind` `RATE_LIMIT` / `PROFILE_MASKED` / `HTTP_ERROR`, carrying `status`/`body`/`path`.
 - Companion branch `gerolamo-ws-preview` `e5342b2` (same monorepo): Effect v4 API updates — `catch`/`die`, `timeoutOrElse`, `Duration` metrics, `NetworkSlotClock` (`NETWORK`, `NETWORK_MAGIC`).
 - Suite on this tree: **215 tests, 209 pass, 6 skip (network-gated chunk fixtures), 0 fail, 1328 expects**, `tsc --noEmit` clean, build PASS.
+- **Chrome Web Store submission prep (2026-12-23):** default settings now `preprod` + public relay `wss://n2n.onchainapps.io/ws-n2n` so a fresh install works with no local Gerolamo; manifest description trimmed to 108 chars (store limit 132); `bun run zip` writes `gerolamino-webstore.zip` (2.7 MB, 29 files, `manifest.json` at root, version 0.4.0 from `package.json`); listing kit `docs/STORE_LISTING.md`, privacy policy `docs/PRIVACY.md`, 1280×800 screenshots in `store/screenshots/`. Gates: `tsc` clean, 209 pass / 6 skip / 0 fail, build 4794 KiB JS; browser e2e on Brave against `wss://n2n.onchainapps.io/ws-n2n` (`preprod`, chunk start): PASS, 956 blocks stored, 1889 UTxO, `consoleErrors: []`.
 
 ## Role and scope (2026-10-22)
 
@@ -22,8 +23,9 @@ Gerolamino is the light member of the Gerolamo family, not a smaller copy of all
 - **Default use.** Most people will sync from the tip. That path must stay fast, small and dependable. Starting
   from an immutable chunk or a Mithril-certified point are welcome extras, never requirements for the
   default path; the local UTxO projection (P0, 2026-10-29) runs on every path and carries its coverage.
-- **Relay default (2026-10-29).** The default relay URL is `ws://127.0.0.1:3004/n2n`, meaning Gerolamo on
-  the same machine. Setup: `docs/RUN_LOCAL_GEROLAMO.md`; extension load: `docs/INSTALL_EXTENSION.md`.
+- **Relay default (2026-12-23, Chrome Web Store build).** The default is `preprod` with the public preprod relay
+  `wss://n2n.onchainapps.io/ws-n2n`, so a fresh install works with no local node. Local Gerolamo is still
+  `ws://127.0.0.1:3004/n2n` (`preview`); setup: `docs/RUN_LOCAL_GEROLAMO.md`; extension: `docs/INSTALL_EXTENSION.md`.
   The historical `192.168.1.173:3004` evidence below is a reference deployment, not a requirement.
 - **Look and feel.** The UI follows Gerolamo's desktop app (Electrobun, `gerolamo/desktop`), simpler and
   lighter: same dark theme, red-to-orange accent, cards, progress ring and badges. It does not follow the old

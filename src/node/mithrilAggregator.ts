@@ -55,13 +55,19 @@ function concat(chunks: Uint8Array[]): Uint8Array {
 }
 
 /** One-shot zstd decompression; the archive is a single frame in practice. */
-export function decompressZstd(bytes: Uint8Array): Uint8Array {
+export function decompressZstd(bytes: Uint8Array, chunkSize = 1 << 20): Uint8Array {
     const out: Uint8Array[] = [];
-    const d = new (Decompress as any)((chunk: Uint8Array, final: boolean) => {
+    const d = new (Decompress as any)((chunk: Uint8Array) => {
         if (chunk?.length) out.push(chunk);
-        if (!final) return;
     });
-    d.push(bytes, true);
+    // shortcut: feed bounded chunks because fzstd's 32-bit bit offsets overflow past ~256 MiB
+    // compressed (the 482 MB preprod ancillary archive failed with "invalid zstd data");
+    // upgrade when fzstd handles wide offsets.
+    if (!bytes.length) d.push(bytes, true);
+    else for (let off = 0; off < bytes.length; off += chunkSize) {
+        const end = Math.min(bytes.length, off + chunkSize);
+        d.push(bytes.subarray(off, end), end === bytes.length);
+    }
     return concat(out);
 }
 

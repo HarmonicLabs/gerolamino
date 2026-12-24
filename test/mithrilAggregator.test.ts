@@ -14,6 +14,13 @@ describe("Mithril aggregator archive", () => {
         expect(manifest).not.toBeNull();
     });
 
+    test("zstd decompression streams across chunk boundaries (large archive bit offsets)", () => {
+        const want = decompressZstd(zst);
+        for (const chunkSize of [1, 2, 8]) {
+            expect([...decompressZstd(zst, chunkSize)]).toEqual([...want]);
+        }
+    });
+
     test("the tar reader keeps a pax longer path", () => {
         // A normal USTAR entry plus a two-entry archive made by GNU tar exercises the same reader;
         // the pax path is the `x` header branch covered by coreutils --format=pax.

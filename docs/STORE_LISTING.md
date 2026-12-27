@@ -110,4 +110,8 @@ Store accepts 1–5 images at 1280×800 (or 640×400), PNG or JPEG, showing the 
   description, homepage/support URLs, icon, 3 screenshots), Privacy (single purpose, permission + host
   justifications, no data collected, 3 certifications, privacy policy URL), Test instructions (reviewer notes),
   Distribution (free, Public, all regions). Accepted the "Broad Host Permissions" in-depth-review warning;
-  auto-publish after review is ON. Dashboard status: **Pending review**.
+  auto-publish after review is ON. Dashboard status: **Pending review** at submission.
+- **2026-12-25 — published.** Google approved the review and auto-published v0.4.0: live at
+  `https://chromewebstore.google.com/detail/gerolamino/dejnckflanbfcdkmilbhkjlaligcadbo` (offered by `Harmonic Labs`,
+  developer email `dev@onchainapps.io`, 1 user shown). The live package is the submitted 0.4.0 zip (pre-`117306d`
+  mithril zstd fix).
